@@ -1,33 +1,72 @@
+
+/* Lista de navegación */
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
+/* Enlaces */
 .nav-list a {
+  color: var(--text-secondary);
   font-weight: 500;
   transition: 0.25s;
 }
 
+/* Efecto al pasar el cursor */
 .nav-list a:hover {
-  color: var(--primary);
+  color: var(--text);
 }
 
-.incart {
-  margin-left: 0.4rem;
+/* Posicionamiento del enlace del carrito */
+.nav-list li:last-child a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
 
+/* Íconos */
+.nav-icon {
   width: 22px;
   height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
 
-  display: inline-flex;
+/* Contador de productos */
+.incart {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  width: 17px;
+  height: 17px;
+  display: flex;
   justify-content: center;
   align-items: center;
-
   border-radius: 50%;
-
-  background: var(--primary);
+  background: var(--danger);
   color: white;
-
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: bold;
+}
+
+/* RESPONSIVE NAV */
+
+/* TABLETS */
+@media (max-width: 768px) {
+    .nav-list {
+        gap: 1rem;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+    .nav-list {
+        gap: 0.8rem;
+    }
+
+    .nav-icon {
+        width: 20px;
+        height: 20px;
+    }
 }

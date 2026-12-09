@@ -1,40 +1,69 @@
+
 footer {
-  margin-top: 4rem; /* Espacio entre el contenido de arriba y el footer */
+  background: var(--surface); /* Color de fondo del footer: gris oscuro */
+  border-top: 1px solid var(--border); /* Línea superior roja que separa el footer del contenido */
+  padding: 0.5rem 2rem 0.35rem; /* Espaciado interno: 1rem arriba/abajo y 2rem izquierda/derecha */
 
-  background: var(--surface); /* Color de fondo del footer */
-  border-top: 1px solid var(--border); /* Línea de separación con el contenido de arriba */
+  display: flex; /* Organiza los elementos del footer en una misma fila */
+  flex-direction: column; /* Coloca las secciones una debajo de otra */
+  align-items: center; /* Centra verticalmente los elementos */
+  gap: 0.35rem; /* Espacio mínimo entre los elementos cuando sea necesario */
+}
 
-  padding: 1.5rem 3rem; /* Más aire arriba y abajo */
-
-  display: grid; /* Columna 1 (Izq): se estira para el texto, Columna 2 (Der): mide lo que ocupen los íconos */
-  grid-template-columns: auto 1fr; /* Alinea verticalmente todo al centro */
+.footer-main {
+  display: flex; /* */
+  justify-content: space-between;
   align-items: center;
-  row-gap: 0.5rem; /* Espacio entre las filas de texto */
-  column-gap: 2rem; /* Espacio entre las columnas de texto y los íconos */
+  width: 100%;
 }
 
-footer p {
-  /*   Estilo para el párrafo dentro del footer */
-  color: var(--text-secondary); /* Color de texto del footer */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem; /* Reduce la separación entre las dos líneas */
 }
 
-footer .nav-list {
-  /* Estilo para la lista de navegación dentro del footer */
-  gap: 1.5rem; /* Espacio entre los elementos de la lista de navegación */
+.footer-info p {
+  color: var(--text-secondary); /* Color blanco para el texto principal */
+  font-size: 0.85rem; /* Tamaño de fuente ligeramente menor al texto normal */
+  margin: 0; /* Elimina el margen predeterminado del párrafo */
+  line-height: 1.2; /* Reduce la altura de línea */
 }
 
-footer li {
-  /* Estilo para los elementos de la lista de navegación */
-  transition: all 0.25s; /* Transición suave para el efecto hover */
-  cursor: pointer; /* Cambia el cursor a una mano para indicar que es interactivo */
+.footer-info span {
+  color: var(--text); /* Color rojo oscuro para el texto secundario */
+  font-size: 0.75rem; /* Tamaño más pequeño para diferenciarlo del texto principal */
+   line-height: 1.2; /* Mantiene compacta la segunda línea */
 }
 
-footer li:hover {
-  /* Efecto hover para los elementos de la lista de navegación */
-  color: var(
-    --primary
-  ); /* Cambia el color del texto al color primario al pasar el mouse por encima */
-  transform: scale(
-    1.1
-  ); /* Aumenta ligeramente el tamaño del elemento al pasar el mouse por encima */
+.footer-social {
+  display: flex; /* Organiza los iconos de redes sociales en una fila */
+  align-items: center; /* Alinea verticalmente los iconos */
+  gap: 1.25rem; /* Espacio entre el icono de Instagram y WhatsApp */
+}
+
+.footer-icon {
+  width: 21px; /* Ancho de cada icono */
+  height: 21px; /* Alto de cada icono */
+  color: var(--text-secondary); /* Color blanco inicial de los iconos */
+  transition: 0.25s; /* Suaviza el cambio de color al pasar el mouse */
+}
+
+.footer-social a:hover .footer-icon {
+  color: var(--text); /* Cambia los iconos a rojo oscuro cuando el mouse pasa sobre el enlace */
+}
+
+.footer-copy {
+  width: 100%; /* La línea ocupa todo el ancho del footer */
+  border-top: 1px solid var(--border); /* Línea roja divisoria */
+  margin-top: 0.2rem; /* Separación respecto al bloque superior */
+  padding-top: 0.25rem; /* Espacio entre la línea y el texto */
+  text-align: center; /* Centra el nombre de la tienda */
+}
+
+.footer-copy p {
+  color: var(--disabled); /* Gris para que sea discreto */
+  font-size: 1rem; /* Tamaño pequeño */
+  line-height: 1.2;
+  margin: 0;
 }

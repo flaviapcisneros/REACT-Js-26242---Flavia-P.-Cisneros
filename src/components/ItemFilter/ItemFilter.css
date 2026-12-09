@@ -1,0 +1,75 @@
+
+.item-filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+
+/* Botón de la filtro */
+.filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0; /* Elimina el espacio interno adicional */
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+.filter-button:hover {
+    color: #9c0a0a;
+}
+
+/* Menú desplegable */
+
+.filter-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    background-color: #171717;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+/* Opciones */
+
+.filter-dropdown button {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    text-align: left;
+    padding: 11px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-dropdown button:hover {
+    background-color: #292929;
+    color: #9c0a0a;
+}
+
+/* Categoría seleccionada */
+
+.filter-dropdown button.active {
+    background-color: #382024;
+    color: #e63946;
+    font-weight: 600;
+}

@@ -5,19 +5,27 @@
 }
 
 :root {
+    /* COLORES PRINCIPALES */
   --bg: #000000; /* Background color */
-  --surface: #465166; /* Surface color */
-  --card: #546178;
-  --border: #68758f;
-  --text: #f4f4f4;
-  --text-secondary: #9c0a0a;
-  --disabled: #8d97ab;
+  --surface: #1A1A1A; /* Surface color */
+  --card: #9c0a0a38;
+  --border: #9c0a0a;
 
-  --primary: #f4a261;
-  --primary-hover: #f6b67a;
+   /* TEXTOS */
+  --text: #9c0a0a;
+  --text-secondary:  #ffffff;
+  --disabled: #777777;
+  
+   /* ACCIONES */
+  --primary: #000000;
+  --primary-hover: #E01E2D;
+
+  /* ESTADOS */
   --success: #52b788;
-  --danger: #e63946;
+  --success-hover: #00792e;
+  --danger: #C1121F;
 }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -37,8 +45,14 @@ main {
 }
 
 h1 {
+  color: var(--text-secondary);
   text-align: center;
   margin-bottom: 2rem;
+}
+
+h2,
+h3 {
+  color: var(--text-secondary);
 }
 
 img {
@@ -67,15 +81,31 @@ a {
   color: var(--disabled);
 }
 
+.bg-primary,
+.bg-success,
+.bg-delete {
+  transition: 0.25s;
+}
+
 .bg-primary {
   background: var(--primary);
 }
 
 .bg-success {
   background: var(--success);
+  color: white;
+}
+.bg-success:hover {
+  background: var(--success-hover);
+  filter: none;
 }
 
 .bg-delete {
+  background: var(--primary);
+  color: white;
+}
+
+.bg-delete:hover {
   background: var(--danger);
 }
 
@@ -85,12 +115,8 @@ a {
   padding: 0.7rem 1.3rem;
   cursor: pointer;
   font: inherit;
-  color: #1f2937;
+  color: var(--text-secondary);
   transition: 0.25s;
-}
-.bg-success,
-.bg-delete {
-  color: white;
 }
 
 .bg-primary:hover {
@@ -110,4 +136,22 @@ a {
   color: var(--text-secondary);
   cursor: not-allowed;
   filter: none;
+}
+
+/* ============================= */
+/* RESPONSIVE GLOBAL */
+/* ============================= */
+
+/* TABLETS */
+@media (max-width: 768px) {
+    main {
+        width: 95%;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+    main {
+        width: 95%;
+    }
 }

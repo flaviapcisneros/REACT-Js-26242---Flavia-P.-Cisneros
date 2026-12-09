@@ -1,0 +1,31 @@
+/* CONTENEDOR DEL SPINNER */
+.spinner-container {
+    display: flex;
+    flex-direction: column; /* Organiza el spinner y el texto en vertical */
+    align-items: center; /* Centra horizontalmente los elementos */
+    justify-content: center; /* Centra verticalmente los elementos */
+    gap: 0.8rem; /* Separa el spinner del texto */
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 2rem; /* Agrega espacio alrededor */
+    color: var(--text-secondary); /* Utiliza el color secundario del proyecto */
+}
+
+/* INDICADOR DE CARGA */
+.spinner-icon {
+    width: 45px; /* Define el ancho del círculo */
+    height: 45px; /* Define la altura del círculo */
+    border: 5px solid #ffffff; /* Dibuja el borde blanco */
+    border-top-color: #e53935; /* Destaca el segmento superior en rojo */
+    border-radius: 50%; /* Convierte el elemento en un círculo */
+    animation: spinner-rotate-kitsu 5s linear infinite; /* Aplica la animación de giro */
+}
+
+/* ANIMACIÓN DE ROTACIÓN */
+@keyframes spinner-rotate-kitsu {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

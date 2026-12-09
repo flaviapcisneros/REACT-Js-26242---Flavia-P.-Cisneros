@@ -2,7 +2,7 @@ header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 
-  padding: 1rem 3rem;
+  padding: 0.25rem 2rem;
 
   display: flex;
   justify-content: space-between;
@@ -16,11 +16,50 @@ header {
 }
 
 .logo-container img {
-  width: 45px;
+  width: 70px;
 }
 
 .logo-container span {
   font-size: 1.7rem;
   font-weight: bold;
   color: var(--text);
+  transition: 0.25s;
+}
+
+.logo-container a:hover span {
+  color: var(--primary-hover);
+}
+
+/* ============================= */
+/* RESPONSIVE HEADER */
+/* ============================= */
+
+/* TABLETS */
+@media (max-width: 768px) {
+    header {
+        padding: 0.5rem 1.2rem;
+    }
+
+    .logo-container img {
+        width: 55px;
+    }
+
+    .logo-container span {
+        font-size: 1.4rem;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+    header {
+        padding: 0.5rem 0.8rem;
+    }
+
+    .logo-container img {
+        width: 45px;
+    }
+
+    .logo-container span {
+        font-size: 1.1rem;
+    }
 }

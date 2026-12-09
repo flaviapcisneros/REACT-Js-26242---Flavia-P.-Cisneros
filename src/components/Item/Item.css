@@ -21,13 +21,17 @@
 .card img {
   width: 100%;
   height: 18rem;
-  object-fit: cover;
+  object-fit: contain; /* Muestra la imagen completa sin recortarla */
+  
 }
 
 .card h3 {
   padding: 1rem 1rem 0.4rem;
   font-size: 1.35rem;
   color: var(--text);
+  height: 4.5rem; /* Reserva el mismo espacio para todos los títulos */
+  line-height: 1.4;
+  overflow: hidden;
 }
 
 .card p:first-of-type {
@@ -35,23 +39,21 @@
   color: var(--text-secondary);
   line-height: 1.5;
   flex: 1;
-}
-
-.card p:last-of-type {
-  padding: 1rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.card button {
-  margin: 0 1rem 1rem;
-}
-
-.card p:first-of-type {
   display: -webkit-box;
   -webkit-line-clamp: 1;
   line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.card p:last-of-type {
+  padding: 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.card button {
+  margin: 0 1rem 1rem;
+}
+

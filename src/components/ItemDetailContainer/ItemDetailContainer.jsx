@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ItemDetail } from "../ItemDetail/ItemDetail";
+import { getProductById } from "../../services/productsServices";
+import { Spinner } from "../Spinner/Spinner";
+
 
 export const ItemDetailContainer = () => {
   const { id } = useParams();
@@ -9,25 +12,22 @@ export const ItemDetailContainer = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    //Si volvieramos a renderizar el componente porque usamos "productos relacionados"
+    //Se tendria que volver a renderizar ItemDetailContainer con el nuevo detalle.
+    //Entonces: el array de dependencias del useEffect debe llevar el "id" y deberiamos
+    //Resetear los estados de loading y error
     setItemDetail(null);
     setError(null);
     setLoading(true);
 
-    fetch("/data/products.json")
-      .then((res) => res.json())
-      .then((data) => {
-        const item = data.find(product => product.id === id) /* como mi is esta en string no los convierto en string*/
-        if (item) {
-          setItemDetail (item);
-          return;
-        }
-        throw new Error ("Elemento no encontrado")
-      })
+     //Usamos la funcion del productsService.js
+    getProductById(id)
+      .then(data=> setItemDetail(data))
       .catch((error) => setError(error.message))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id]);   /* para que apareza */
 
-  if (loading) return <p>Cargando...</p>;
+  if (loading) return <Spinner /> ;
   if (error) return <p>{error}</p>;
   if (!itemDetail) return <p>Producto no encontrado</p>;
 

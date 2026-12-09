@@ -1,0 +1,193 @@
+/* CONTENEDOR GENERAL DEL CARRITO */
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* MENSAJE DE CARRITO VACÍO */
+.empty-cart {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* BOTÓN VOLVER */
+ .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: var(--text);
+  border-color: var(--card);
+  color: var(--text-secondary);
+}
+
+/* CONTENEDOR DE CADA PRODUCTO */
+.cart-item {
+  width: 100%; /* Ocupa todo el ancho disponible del contenedor */
+  display: flex; /* Activa Flexbox para organizar los elementos */
+  align-items: center; /* Centra verticalmente la imagen, la información y el botón */
+  justify-content: space-between; /* Distribuye los elementos dejando espacio entre ellos */
+  gap: 1rem; /* Establece una separación mínima entre los elementos */
+
+  background: var(--card); /* Aplica el gris oscuro de la paleta */
+  border: 1px solid var(--border); /* Agrega un borde rojo de 1px */
+  border-radius: 10px; /* Redondea las esquinas */
+  padding: 0.8rem; /* Agrega espacio interno entre el contenido y los bordes */
+}
+
+/* CONTENEDOR DE TODOS LOS PRODUCTOS */
+.cart-item-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ENLACE QUE CONTIENE LA IMAGEN Y LOS DATOS DEL PRODUCTO */
+.cart-item-link {
+  display: flex; /* Coloca la imagen y la información en una misma fila */
+  align-items: center; /* Centra verticalmente la imagen y el texto */
+  gap: 1rem; /* Separa la imagen de la información */
+  flex: 1; /* Permite que el enlace ocupe el espacio disponible */
+  min-width: 0; /* Permite que el contenido se reduzca si falta espacio */
+  color: inherit; /* Hereda el color del elemento contenedor */
+}
+
+/* IMAGEN DEL PRODUCTO */
+.cart-item-link img {
+  width: 90px; /* Define el ancho de la imagen */
+  height: 90px; /* Define el alto de la imagen */
+  object-fit: contain; /* Muestra la imagen completa sin recortarla */
+  flex-shrink: 0; /* Evita que la imagen se achique cuando falta espacio */
+}
+
+/* CONTENEDOR DE LA INFORMACIÓN DEL PRODUCTO */
+.cart-item-info {
+  flex: 1; /* Ocupa el espacio disponible después de la imagen */
+  min-width: 0; /* Permite que el contenido se reduzca sin desbordarse */
+}
+
+/* NOMBRE DEL PRODUCTO */
+.cart-item-info h3 {
+  color: var(--text); /* Aplica el rojo oscuro de la paleta */
+  margin-bottom: 0.3rem; /* Separa el nombre de la descripción */
+}
+
+/* DESCRIPCIÓN DEL PRODUCTO */
+.cart-item-info p {
+  color: var(--text-secondary); /* Aplica el color blanco */
+  overflow: hidden; /* Oculta el texto que excede el espacio disponible */
+  white-space: nowrap; /* Evita que la descripción pase a una segunda línea */
+  text-overflow: ellipsis; /* Muestra puntos suspensivos cuando el texto se corta */
+}
+
+/* PRECIO DEL PRODUCTO */
+.cart-item-info strong {
+  display: block; /* Hace que el precio ocupe su propia línea */
+  color: var(--text); /* Aplica el rojo oscuro de la paleta */
+  margin-top: 0.4rem; /* Separa el precio de la descripción */
+}
+
+/* BOTÓN ELIMINAR */
+.cart-item button {
+  flex-shrink: 0; /* Evita que el botón se achique cuando falta espacio */
+}
+
+/* RESUMEN DEL CARRITO */
+.cart-summary {
+  width: 100%; /* Ocupa todo el ancho disponible */
+  max-width: 900px; /* Mantiene el mismo ancho que el listado */
+  margin: 1rem auto 0; /* Separa el resumen del último producto */
+  display: flex; /* Activa Flexbox */
+  flex-direction: column; /* Coloca el total y el botón uno debajo del otro */
+  align-items: flex-end; /* Alinea ambos elementos a la derecha */
+  gap: 1rem; /* Separa el total del botón */
+}
+
+/* TOTAL A PAGAR */
+.cart-summary p {
+  color: var(--text-secondary); /* Texto blanco */
+  font-size: 1.5rem; /* Aumenta el tamaño del texto */
+  font-weight: 700; /* Destaca el total con negrita */
+  margin: 0; /* Elimina márgenes predeterminados */
+}
+
+/* RESPONSIVE CARRITO */
+
+/* TABLETS */
+@media (max-width: 768px) {
+  .cart-item-container {
+    width: 100%; /* Ocupa todo el ancho disponible */
+  }
+
+  .cart-item {
+    gap: 0.8rem; /* Reduce la separación entre los elementos */
+  }
+
+  .cart-item-link img {
+    width: 80px; /* Reduce el ancho de la imagen */
+    height: 80px; /* Reduce la altura de la imagen */
+  }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+  .cart-container h1 {
+    font-size: 1.5rem; /* Reduce el tamaño del título */
+    text-align: center; /* Centra el título */
+  }
+
+  .cart-item {
+    flex-wrap: wrap; /* Permite distribuir los elementos en varias filas */
+    gap: 0.7rem; /* Mantiene una separación entre los elementos */
+    padding: 0.7rem; /* Reduce el espacio interno */
+  }
+
+  .cart-item-link {
+    flex-basis: 100%; /* Ocupa todo el ancho de la tarjeta */
+  }
+
+  .cart-item-link img {
+    width: 70px; /* Reduce el ancho de la imagen */
+    height: 70px; /* Reduce la altura de la imagen */
+  }
+
+  .cart-item-info h3 {
+    font-size: 1rem; /* Reduce el tamaño del nombre */
+  }
+
+  .cart-item-info p {
+    font-size: 0.85rem; /* Reduce el tamaño de la descripción */
+  }
+
+  .cart-item-info strong {
+    font-size: 0.95rem; /* Ajusta el tamaño del precio */
+  }
+
+  .cart-item button {
+    width: 100%; /* Ocupa todo el ancho disponible */
+  }
+
+  .cart-summary {
+    align-items: stretch; /* Permite que el resumen ocupe todo el ancho */
+  }
+
+  .cart-summary p {
+    font-size: 1.25rem; /* Reduce el tamaño del total */
+    text-align: right; /* Alinea el total a la derecha */
+  }
+
+  .cart-summary button {
+    width: 100%; /* Ocupa todo el ancho disponible */
+  }
+}

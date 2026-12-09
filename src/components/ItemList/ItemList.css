@@ -1,8 +1,18 @@
 .products-container {
+  margin: 2rem 0; /* Separación vertical del listado */
+  display: flex; /* Distribuye las cards en una fila */
+  justify-content: center; /* Centra las cards horizontalmente */
+  align-items: stretch; /* Estira los elementos para mantener la alineación */
+  flex-wrap: wrap; /* Permite que las cards pasen a otra fila */
+  gap: 2rem; /* Espacio horizontal y vertical entre cards */
+}
+
+/* CONTENEDOR DEL CATÁLOGO */
+.products-list-container {
   margin: 2rem 0;
   display: flex;
   justify-content: center;
-
+  align-items: stretch;
   flex-wrap: wrap;
   gap: 2rem;
 }

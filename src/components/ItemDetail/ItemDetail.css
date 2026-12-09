@@ -1,11 +1,95 @@
+
+/* CONTENEDOR GENERAL DEL DETALLE */
 .detail-wrapper {
-  max-width: 20rem;
-  margin: auto;
+  width: 100%;
+  max-width: 950px;
+  margin: 0.5rem auto;
 }
 
-.detail-wrapper .card p:first-of-type {
+/* TARJETA DEL DETALLE: DISTRIBUCIÓN HORIZONTAL */
+.card-detail {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* IMAGEN DEL PRODUCTO: COLUMNA IZQUIERDA */
+.card-detail img {
+  width: 45%;
+  height: 400px;
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+/* CONTENEDOR DE INFORMACIÓN: COLUMNA DERECHA */
+.card-detail .card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+
+/* TÍTULO DEL PRODUCTO */
+.card-detail h3 {
+  width: 100%;
+  height: auto;
+  padding: 0 0 0.5rem;
+}
+
+/* DESCRIPCIÓN DEL PRODUCTO */
+.card-detail p:first-of-type {
   display: block;
+  width: 100%;
+  padding: 0;
   overflow: visible;
   line-clamp: unset;
+  -webkit-line-clamp: unset;
   -webkit-box-orient: initial;
+  white-space: pre-line;
+}
+
+/* PRECIO DEL PRODUCTO */
+.card-detail p:last-of-type {
+  padding: 1rem 0;
+}
+
+/* BOTÓN AGREGAR AL CARRITO */
+.card-detail button {
+  margin: 0;
+  align-self: flex-start;
+}
+
+/* RESPONSIVE DETALLE DEL PRODUCTO */
+
+/* TABLETS */
+@media (max-width: 768px) {
+  .card-detail img {
+    height: 350px; /* Reduce la altura de la imagen */
+  }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+  .card-detail {
+    flex-direction: column; /* Organiza imagen e información en vertical */
+    min-height: auto; /* Adapta la altura al contenido */
+  }
+
+  .card-detail img {
+    width: 100%; /* Ocupa todo el ancho de la tarjeta */
+    height: 280px; /* Reduce la altura de la imagen */
+    padding: 1rem; /* Mantiene espacio alrededor de la imagen */
+  }
+
+  .card-detail .card-info {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 1rem; /* Mantiene espacio interno */
+  }
+
+  .card-detail button {
+    align-self: stretch; /* Extiende el botón a todo el ancho disponible */
+  }
 }

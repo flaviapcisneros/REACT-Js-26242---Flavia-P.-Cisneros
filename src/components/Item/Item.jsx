@@ -1,14 +1,16 @@
 import "./Item.css";
 
-export const Item = ({ name, price, description, image, children }) => {
+export const Item = ({ name, price, description, image, children, className ="" }) => {
   return (
-    <article className="card">
+    <article className={`card ${className}`}>
       <img src={image} />
-      <h3>{name}</h3>
-      <p>{description}</p>
-      <p>${price}</p>
+      <div className="card-info">
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <p>${price}</p>
 
-      {children}
+        {children}
+      </div>
     </article>
   );
 };
