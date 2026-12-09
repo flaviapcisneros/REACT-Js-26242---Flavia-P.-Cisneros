@@ -2,7 +2,7 @@ import {useNavigate} from "react-router-dom";
 import {useState} from "react";
 import {ProductFormUI} from "./ProductFormUI";
 import {validateProduct} from "../../../utils/validateProduct";
-import {uploadImage} from "../../../services/uploadImage";
+import {uploadImage} from "../../../services/uploadimage";
 import {createProduct} from "../../../services/productsServices";
 import "./ProductFormContainer.css";
 
