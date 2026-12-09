@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom"; // Permite obtener el
 import { useState, useEffect } from "react"; // Permite manejar estados y ejecutar efectos.
 import { ProductFormUI } from "./ProductFormUI"; // Componente visual del formulario reutilizable.
 import { validateProduct } from "../../../utils/validateProduct";// Funciones para validar los datos 
-import { uploadImage } from "../../../services/uploadImage"; // Funciones para subir imágenes.
+import { uploadImage } from "../../../services/uploadimage"; // Funciones para subir imágenes.
 // Funciones para buscar y actualizar productos en Firebase.
 import {
   getProductById,
